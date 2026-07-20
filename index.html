@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mart'nália — Proposta de Presença Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --gelo:#F3F5F8;
+  --gelo-2:#EAEEF3;
+  --neve:#FFFFFF;
+  --grafite:#24272D;
+  --grafite-2:#1B1E23;
+  --fumaca:#6C737E;
+  --linha:#DDE3EA;
+  --azul:#A9C6E8;
+  --azul-suave:#DCE8F5;
+  --azul-tinta:#45658C;
+  --laranja:#F4B189;
+  --laranja-suave:#FBE4D3;
+  --laranja-tinta:#AE6236;
+  --display:'Bricolage Grotesque',sans-serif;
+  --body:'Instrument Sans',sans-serif;
+  --mono:'Space Mono',monospace;
+  --raio:18px;
+  --max:1160px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);
+  background:var(--gelo);
+  color:var(--grafite);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--laranja);color:var(--grafite-2)}
+img{max-width:100%}
+a{color:inherit}
+
+/* ============ PROGRESSO DE SCROLL ============ */
+.progresso{
+  position:fixed;top:0;left:0;height:4px;width:100%;z-index:99;
+  background:transparent;
+}
+.progresso i{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,var(--azul) 0%,var(--laranja) 100%);
+  transition:width .08s linear;
+}
+
+/* ============ UTILITÁRIOS ============ */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.eyebrow{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--fumaca);
+  display:inline-flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.6}
+.secao{padding:clamp(72px,9vw,120px) 0}
+h1,h2,h3{font-family:var(--display);line-height:1.04;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:700}
+.sub{color:var(--fumaca);font-size:1.08rem;max-width:56ch;margin-top:18px}
+
+/* reveals */
+.rvl{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.rvl.on{opacity:1;transform:none}
+.rvl-l{opacity:0;transform:translateX(-46px);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1)}
+.rvl-r{opacity:0;transform:translateX(46px);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1)}
+.rvl-l.on,.rvl-r.on{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100svh;display:grid;grid-template-rows:1fr auto;
+  position:relative;overflow:hidden;
+}
+.hero-topo{
+  display:grid;align-content:center;
+  padding:clamp(92px,15vh,140px) 0 clamp(28px,5vh,48px);
+}
+.hero-topo .wrap{display:grid;grid-template-rows:repeat(4,auto);row-gap:0}
+.hero-credito{opacity:0;animation:fadein 1s ease .05s forwards}
+.hero-eyebrow{margin-bottom:14px}
+.hero-por{
+  margin-top:0;display:flex;align-items:center;flex-wrap:wrap;gap:12px;
+  font-family:var(--body);font-weight:600;font-size:1rem;color:var(--grafite);
+}
+.hero-por strong{font-weight:700}
+.hero-por .cargo{
+  font-family:var(--mono);font-weight:500;font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--fumaca);padding-left:12px;border-left:1.5px solid var(--linha);
+}
+.hero h1{
+  font-size:clamp(2.9rem,8.4vw,7rem);font-weight:800;
+  letter-spacing:-.035em;line-height:.98;
+}
+.hero h1 .linha-h{display:block;overflow:hidden}
+.hero h1 .linha-h span{display:block;transform:translateY(110%);animation:sobe 1s cubic-bezier(.19,1,.22,1) forwards}
+.hero h1 .linha-h:nth-child(2) span{animation-delay:.14s}
+.hero h1 .linha-h:nth-child(3) span{animation-delay:.28s}
+@keyframes sobe{to{transform:translateY(0)}}
+.hero h1{margin-top:24px}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(120deg,var(--azul-tinta),var(--laranja-tinta));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{
+  margin-top:30px;max-width:52ch;color:var(--fumaca);font-size:1.14rem;
+  opacity:0;animation:fadein 1s ease .7s forwards;
+}
+@keyframes fadein{to{opacity:1}}
+.hero-rotas{
+  display:flex;gap:14px;margin-top:44px;flex-wrap:wrap;
+  opacity:0;animation:fadein 1s ease .95s forwards;
+}
+.chip{
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;
+  padding:12px 20px;border-radius:100px;border:1.5px solid var(--linha);
+  background:var(--neve);text-decoration:none;transition:transform .3s ease,border-color .3s ease,background .3s ease;
+  display:inline-flex;align-items:center;gap:10px;
+}
+.chip b{font-weight:700}
+.chip .dot{width:9px;height:9px;border-radius:50%}
+.chip-azul .dot{background:var(--azul)}
+.chip-laranja .dot{background:var(--laranja)}
+.chip:hover{transform:translateY(-3px)}
+.chip-azul:hover{border-color:var(--azul);background:var(--azul-suave)}
+.chip-laranja:hover{border-color:var(--laranja);background:var(--laranja-suave)}
+
+/* equalizador — assinatura, fino e discreto */
+.hero-eq{
+  width:100%;height:clamp(36px,6vh,58px);flex-shrink:0;
+  display:flex;align-items:flex-end;gap:clamp(2px,.5vw,5px);
+  padding:0 28px;pointer-events:none;
+}
+.hero-eq i{
+  flex:1;border-radius:3px 3px 0 0;transform-origin:bottom;
+  animation:pulsa 2.8s ease-in-out infinite;
+  opacity:.34;
+}
+.hero-eq i:nth-child(odd){background:var(--azul-tinta)}
+.hero-eq i:nth-child(even){background:var(--laranja-tinta)}
+@keyframes pulsa{0%,100%{transform:scaleY(.22)}50%{transform:scaleY(1)}}
+.scroll-dica{
+  display:none;position:absolute;bottom:26px;right:36px;z-index:3;
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--fumaca);writing-mode:vertical-rl;
+  align-items:center;gap:10px;
+}
+.scroll-dica::after{content:"";width:1px;height:44px;background:var(--fumaca);animation:desce 1.8s ease-in-out infinite}
+@keyframes desce{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============ MARQUEE ============ */
+.marquee{
+  background:var(--grafite-2);color:var(--gelo);
+  padding:20px 0;overflow:hidden;white-space:nowrap;
+}
+.marquee-faixa{display:inline-flex;gap:0;animation:corre 32s linear infinite}
+.marquee span{
+  font-family:var(--display);font-weight:600;font-size:1.05rem;letter-spacing:.02em;
+  padding:0 26px;display:inline-flex;align-items:center;gap:26px;
+}
+.marquee span::after{content:"◆";font-size:.55rem}
+.marquee span:nth-child(4n+1)::after{color:var(--azul)}
+.marquee span:nth-child(4n+2)::after{color:var(--laranja)}
+.marquee span:nth-child(4n+3)::after{color:var(--azul)}
+.marquee span:nth-child(4n)::after{color:var(--laranja)}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* ============ CONTEXTO ============ */
+.contexto blockquote{
+  font-family:var(--display);font-weight:600;
+  font-size:clamp(1.6rem,3.6vw,2.7rem);line-height:1.22;letter-spacing:-.02em;
+  max-width:22ch;
+}
+.contexto blockquote .az{color:var(--azul-tinta)}
+.contexto blockquote .la{color:var(--laranja-tinta)}
+.contexto-grid{display:grid;grid-template-columns:1fr;gap:44px;align-items:start;margin-top:56px}
+.contexto p{color:var(--fumaca);margin-bottom:18px}
+.contexto p strong{color:var(--grafite)}
+.pilares{display:flex;flex-direction:column;gap:14px}
+.pilar{
+  background:var(--neve);border:1px solid var(--linha);border-radius:var(--raio);
+  padding:22px 24px;display:flex;gap:18px;align-items:flex-start;
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+.pilar:hover{transform:translateX(6px);box-shadow:0 14px 34px -18px rgba(36,39,45,.25)}
+.pilar .ic{
+  font-family:var(--mono);font-weight:700;font-size:.8rem;flex-shrink:0;
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+}
+.pilar:nth-child(1) .ic{background:var(--azul-suave);color:var(--azul-tinta)}
+.pilar:nth-child(2) .ic{background:var(--laranja-suave);color:var(--laranja-tinta)}
+.pilar:nth-child(3) .ic{background:var(--grafite);color:var(--gelo)}
+.pilar h4{font-family:var(--display);font-size:1.02rem;font-weight:600;margin-bottom:4px}
+.pilar p{font-size:.92rem;color:var(--fumaca);margin:0}
+
+/* ============ PROPOSTAS ============ */
+.proposta{position:relative}
+.p-azul{background:linear-gradient(180deg,var(--gelo) 0%,var(--azul-suave) 18%,var(--azul-suave) 82%,var(--gelo) 100%)}
+.p-laranja{background:linear-gradient(180deg,var(--gelo) 0%,var(--laranja-suave) 18%,var(--laranja-suave) 82%,var(--gelo) 100%)}
+.p-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:64px}
+.p-num{
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:12px;margin-bottom:18px;
+}
+.p-num i{width:44px;height:2px;display:inline-block}
+.p-azul .p-num{color:var(--azul-tinta)}.p-azul .p-num i{background:var(--azul-tinta)}
+.p-laranja .p-num{color:var(--laranja-tinta)}.p-laranja .p-num i{background:var(--laranja-tinta)}
+.p-head h2 span{display:block;font-weight:400;font-size:.5em;letter-spacing:0;color:var(--fumaca);margin-top:10px;font-family:var(--body)}
+.badge{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  background:var(--grafite);color:var(--gelo);padding:10px 18px;border-radius:100px;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.badge::before{content:"★";color:var(--laranja)}
+
+.p-grid{display:grid;grid-template-columns:1fr;gap:22px;align-items:start}
+.cartao{
+  background:var(--neve);border:1px solid rgba(36,39,45,.08);border-radius:var(--raio);
+  padding:26px 22px;
+  box-shadow:0 24px 60px -40px rgba(36,39,45,.28);
+}
+.cartao h3{font-size:1.15rem;font-weight:700;margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.cartao h3 .tag{
+  font-family:var(--mono);font-weight:400;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;
+  padding:5px 12px;border-radius:100px;
+}
+.p-azul .tag{background:var(--azul-suave);color:var(--azul-tinta)}
+.p-laranja .tag{background:var(--laranja-suave);color:var(--laranja-tinta)}
+.lista{list-style:none;display:flex;flex-direction:column}
+.lista li{
+  padding:15px 0;border-bottom:1px dashed var(--linha);
+  display:flex;gap:16px;align-items:flex-start;font-size:.97rem;
+}
+.lista li:last-child{border-bottom:none}
+.lista li strong{font-weight:600}
+.lista li p{color:var(--fumaca);font-size:.9rem;margin-top:2px}
+.lista .mk{flex-shrink:0;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:.68rem;font-family:var(--mono);font-weight:700;margin-top:2px}
+.p-azul .mk{background:var(--azul);color:#223A55}
+.p-laranja .mk{background:var(--laranja);color:#5F3016}
+
+.lado{display:flex;flex-direction:column;gap:22px;position:static}
+.card-dado{
+  background:var(--grafite-2);color:var(--gelo);border-radius:var(--raio);padding:30px 32px;
+  position:relative;overflow:hidden;
+}
+.card-dado::after{
+  content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;
+  opacity:.16;filter:blur(2px);
+}
+.p-azul .card-dado::after{background:var(--azul)}
+.p-laranja .card-dado::after{background:var(--laranja)}
+.card-dado .rotulo{font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;opacity:.65;margin-bottom:10px}
+.valor{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,2.6vw,2.2rem);letter-spacing:-.02em;line-height:1.1}
+.valor small{font-size:.5em;font-weight:500;opacity:.65}
+.card-dado .nota{font-size:.82rem;opacity:.7;margin-top:10px}
+.card-claro{background:var(--neve);border:1px solid rgba(36,39,45,.08);border-radius:var(--raio);padding:26px 30px}
+.card-claro .rotulo{font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--fumaca);margin-bottom:12px}
+.card-claro ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.card-claro li{font-size:.9rem;color:var(--fumaca);padding-left:18px;position:relative}
+.card-claro li::before{content:"+";position:absolute;left:0;font-family:var(--mono);font-weight:700}
+.p-azul .card-claro li::before{color:var(--azul-tinta)}
+.p-laranja .card-claro li::before{color:var(--laranja-tinta)}
+.frase{
+  font-family:var(--display);font-weight:600;font-size:1.28rem;line-height:1.35;letter-spacing:-.01em;
+  padding-left:22px;margin-top:60px;max-width:52ch;position:relative;
+}
+.frase::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:4px;border-radius:4px}
+.p-azul .frase::before{background:var(--azul)}
+.p-laranja .frase::before{background:var(--laranja)}
+.frase span{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--fumaca);margin-top:12px;font-weight:400}
+
+/* ============ COMPARATIVO ============ */
+.comparativo{background:var(--gelo)}
+.vs-cab{
+  display:grid;grid-template-columns:1fr;gap:8px;margin-top:60px;
+  position:static;
+}
+.vs-cab > div{
+  padding:18px 26px;font-family:var(--display);font-weight:700;font-size:1rem;
+  display:flex;align-items:center;gap:12px;
+}
+.vs-cab .c-az{background:var(--azul);color:#22344D;border-radius:14px}
+.vs-cab .c-la{background:var(--laranja);color:#5A2D13;border-radius:14px}
+.vs-cab small{font-family:var(--mono);font-weight:400;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.vs-linha{margin-top:22px}
+.vs-tema{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--fumaca);text-align:center;margin:34px 0 14px;
+  display:flex;align-items:center;gap:18px;
+}
+.vs-tema::before,.vs-tema::after{content:"";flex:1;height:1px;background:var(--linha)}
+.vs-par{display:grid;grid-template-columns:1fr;gap:14px}
+.vs-cel{
+  background:var(--neve);border-radius:var(--raio);padding:24px 28px;font-size:.95rem;
+  border:1px solid rgba(36,39,45,.07);
+}
+.vs-cel.az{border-left:4px solid var(--azul)}
+.vs-cel.la{border-left:4px solid var(--laranja)}
+.vs-cel strong{font-weight:600}
+.vs-cel .big{font-family:var(--display);font-weight:800;font-size:1.6rem;letter-spacing:-.02em;display:block;margin-bottom:4px}
+.vs-cel.az .big{color:var(--azul-tinta)}
+.vs-cel.la .big{color:var(--laranja-tinta)}
+
+/* ============ OBJEÇÕES ============ */
+.objecoes{background:var(--grafite-2);color:var(--gelo)}
+.objecoes .eyebrow{color:var(--azul)}
+.objecoes h2{color:var(--neve)}
+.objecoes .sub{color:rgba(243,245,248,.6)}
+.obj-grid{display:grid;grid-template-columns:1fr;gap:22px;margin-top:64px}
+.obj-card{
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);
+  border-radius:var(--raio);padding:36px;
+  transition:transform .4s ease,background .4s ease;
+}
+.obj-card:hover{transform:translateY(-6px);background:rgba(255,255,255,.07)}
+.obj-card .perg{
+  font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.25;
+  margin-bottom:20px;letter-spacing:-.01em;
+}
+.obj-card:nth-child(1) .perg{color:var(--azul)}
+.obj-card:nth-child(2) .perg{color:var(--laranja)}
+.obj-card p{color:rgba(243,245,248,.72);font-size:.95rem;margin-bottom:14px}
+.obj-card p:last-child{margin-bottom:0}
+.obj-card p strong{color:var(--gelo)}
+.citacao{
+  margin-top:70px;text-align:center;
+}
+.citacao p{
+  font-family:var(--display);font-weight:600;font-size:clamp(1.35rem,3vw,2rem);
+  line-height:1.3;max-width:34ch;margin:0 auto;letter-spacing:-.015em;
+}
+.citacao .az{color:var(--azul)}
+.citacao .la{color:var(--laranja)}
+
+/* ============ FECHAMENTO ============ */
+.fim{padding:clamp(80px,11vw,130px) 0 clamp(56px,7vw,90px);text-align:center}
+.fim h2{font-size:clamp(2.2rem,5.4vw,4rem);font-weight:800;max-width:20ch;margin:24px auto 0}
+.fim h2 em{
+  font-style:normal;
+  background:linear-gradient(120deg,var(--azul-tinta),var(--laranja-tinta));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.fim .texto{max-width:62ch;margin:30px auto 0;color:var(--fumaca);font-size:1.05rem}
+.passos{display:flex;justify-content:center;gap:16px;margin-top:52px;flex-wrap:wrap}
+.passo{
+  background:var(--neve);border:1px solid var(--linha);border-radius:16px;
+  padding:20px 26px;text-align:left;min-width:220px;max-width:260px;
+  transition:transform .35s ease,border-color .35s ease;
+}
+.passo:hover{transform:translateY(-5px)}
+.passo:nth-child(1):hover{border-color:var(--azul)}
+.passo:nth-child(2):hover{border-color:var(--laranja)}
+.passo:nth-child(3):hover{border-color:var(--grafite)}
+.passo .n{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;color:var(--fumaca);text-transform:uppercase}
+.passo h4{font-family:var(--display);font-weight:700;font-size:1.02rem;margin-top:8px}
+.passo p{font-size:.85rem;color:var(--fumaca);margin-top:4px}
+.rodape{
+  border-top:1px solid var(--linha);margin-top:100px;padding-top:34px;
+  display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--fumaca);
+}
+.rodape .eq-mini{display:inline-flex;gap:3px;align-items:flex-end;height:16px}
+.rodape .eq-mini i{width:4px;border-radius:2px;animation:pulsa 1.8s ease-in-out infinite}
+.rodape .eq-mini i:nth-child(odd){background:var(--azul)}
+.rodape .eq-mini i:nth-child(even){background:var(--laranja)}
+.rodape-legal{line-height:1.7;text-align:left;max-width:360px}
+.rodape-legal strong{color:var(--grafite)}
+
+/* ============ RESPONSIVO — mobile-first ============ */
+/* Base (acima) já é a versão mobile. A partir daqui, escalamos para telas maiores. */
+section[id]{scroll-margin-top:20px}
+
+/* Tablet e acima */
+@media (min-width:641px){
+  .wrap{padding:0 28px}
+  .vs-par{grid-template-columns:1fr 1fr;gap:22px}
+  .vs-cab{grid-template-columns:1fr 1fr;gap:2px;position:sticky;top:4px}
+  .vs-cab .c-az{border-radius:14px 0 0 14px}
+  .vs-cab .c-la{border-radius:0 14px 14px 0}
+  .cartao{padding:34px 36px}
+  .scroll-dica{display:flex}
+}
+
+/* Desktop */
+@media (min-width:901px){
+  .contexto-grid{grid-template-columns:1.2fr .8fr;gap:70px}
+  .p-grid{grid-template-columns:1.35fr .65fr;gap:26px}
+  .lado{position:sticky;top:90px}
+  .obj-grid{grid-template-columns:1fr 1fr}
+}
+
+/* ============ ACESSIBILIDADE ============ */
+a:focus-visible,.chip:focus-visible{outline:3px solid var(--azul-tinta);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .rvl,.rvl-l,.rvl-r{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="progresso" aria-hidden="true"><i id="barra"></i></div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-topo">
+    <div class="wrap">
+      <div class="hero-credito">
+        <p class="eyebrow hero-eyebrow">Proposta de prestação de serviço · Presença digital</p>
+        <p class="hero-por">por <strong>André Rangel</strong><span class="cargo">Estrategista Digital e Posicionamento de Marca</span></p>
+      </div>
+      <h1>
+        <span class="linha-h"><span>Mart'nália</span></span>
+        <span class="linha-h"><span>no centro do próprio</span></span>
+        <span class="linha-h"><span><em>palco digital.</em></span></span>
+      </h1>
+      <p class="hero-sub">Duas rotas para o mesmo destino: transformar a presença online da Mart'nália em uma ferramenta que vende datas, organiza a produção e sustenta a reputação — todos os dias, mesmo com a equipe na estrada.</p>
+      <nav class="hero-rotas" aria-label="Atalhos para as propostas">
+        <a class="chip chip-azul" href="#proposta-1"><span class="dot"></span><b>Rota 01</b> O Single</a>
+        <a class="chip chip-laranja" href="#proposta-2"><span class="dot"></span><b>Rota 02</b> O Álbum Completo</a>
+        <a class="chip" href="#comparativo"><b>VS</b> Comparar as duas</a>
+      </nav>
+    </div>
+  </div>
+  <div class="hero-eq" aria-hidden="true"></div>
+  <span class="scroll-dica">role para ouvir a proposta</span>
+</header>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-faixa" id="faixa">
+    <span>Agenda</span><span>Booking</span><span>PressKit</span><span>Reputação Digital</span>
+    <span>Festivais</span><span>Marcas</span><span>Vitrine 24/7</span><span>Autonomia</span>
+    <span>Resultados</span><span>Exposição Inteligente</span>
+  </div>
+</div>
+
+<!-- ================= CONTEXTO ================= -->
+<section class="secao contexto">
+  <div class="wrap">
+    <p class="eyebrow rvl">Por que agora</p>
+    <blockquote class="rvl d1" style="margin-top:26px">
+      Redes sociais mostram <span class="az">o momento</span>.<br>
+      Um WebSite potencializa <span class="la">a carreira</span>.
+    </blockquote>
+    <div class="contexto-grid">
+      <div class="rvl-l d1">
+        <p>Hoje, boa parte das decisões de contratação nasce de uma <strong>pesquisa rápida</strong>: produtores, festivais e marcas buscam histórico, vídeos, estrutura de show, público e premiações. Um <strong>HUB central de informações</strong> resolve dos dois lados — a produção passa a ter um único endereço para encaminhar qualquer interessado, indicando a página ou seção certa, enquanto quem decide encontra tudo sem depender de trocas de mensagens fragmentadas entre redes sociais.</p>
+        <p>A proposta aqui não é criar uma carreira do zero — é <strong>organizar, amplificar e qualificar</strong> as oportunidades que já existem. Um ponto único e confiável que reduz fricção: quem decide encontra tudo em um só lugar e diz "sim" mais rápido.</p>
+        <p>As duas rotas a seguir atendem a esse objetivo em <strong>escalas diferentes de profundidade, prazo e investimento</strong>. Ambas foram desenhadas para que a produção tenha <strong>autonomia total na atualização de agenda e materiais</strong> no dia a dia — desenvolvimento, design e comunicação seguem sempre alinhados com quem construiu a solução.</p>
+      </div>
+      <div class="pilares">
+        <div class="pilar rvl-r d1">
+          <span class="ic">01</span>
+          <div><h4>Reduzir fricção</h4><p>Agenda, formatos de show, materiais oficiais e contatos corretos em poucos cliques.</p></div>
+        </div>
+        <div class="pilar rvl-r d2">
+          <span class="ic">02</span>
+          <div><h4>Elevar percepção de valor</h4><p>Consistência, história, prêmios e projetos especiais sustentando e elevando ticket médio.</p></div>
+        </div>
+        <div class="pilar rvl-r d3">
+          <span class="ic">03</span>
+          <div><h4>Dar autonomia à produção</h4><p>Painel simples para atualizar datas e materiais sem depender de programação.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROPOSTA 1 ================= -->
+<section class="secao proposta p-azul" id="proposta-1">
+  <div class="wrap">
+    <div class="p-head">
+      <div class="rvl">
+        <p class="p-num"><i></i>Rota 01 · Início rápido</p>
+        <h2>O Single<span>A landing page como single certeiro — direto ao ponto, pronto para vender agenda.</span></h2>
+      </div>
+    </div>
+    <div class="p-grid">
+      <div class="cartao rvl-l">
+        <h3>Entregáveis <span class="tag">One-page</span></h3>
+        <ul class="lista">
+          <li><span class="mk">A</span><div><strong>Página única em três seções</strong><p>Hero (foto, posicionamento e destaque de agenda), Agenda (datas com cidade, casa e link ou contato) e Contatos/Booking (formulário e canais oficiais de negociação).</p></div></li>
+          <li><span class="mk">B</span><div><strong>Copy orientada a contratantes</strong><p>Histórico, prêmios, público e formatos de show — os argumentos que aceleram o "sim".</p></div></li>
+          <li><span class="mk">C</span><div><strong>Mini bloco de Press</strong><p>Bio curta e links para clipes e plataformas oficiais.</p></div></li>
+          <li><span class="mk">D</span><div><strong>SEO on-page básico</strong><p>Titles, meta descriptions, headings e URL amigável — estrutura pronta para receber tráfego.</p></div></li>
+          <li><span class="mk">E</span><div><strong>Layout responsivo</strong><p>Desktop, tablet e mobile, com foco em leitura fácil e contato rápido.</p></div></li>
+          <li><span class="mk">F</span><div><strong>Painel de atualização</strong><p>Agenda e contatos editáveis pela produção — sem falar com dev a cada nova data.</p></div></li>
+        </ul>
+      </div>
+      <aside class="lado">
+        <div class="card-dado rvl-r d1">
+          <p class="rotulo">Investimento de referência</p>
+          <p class="valor">R$ <span class="conta" data-alvo="4">0</span> <small>a</small> <span class="conta" data-alvo="8">0</span> <small>mil</small></p>
+          <p class="nota">Definido após detalhamento de escopo visual e integrações. Pagamento em 50% de entrada e 50% na entrega da versão final concluída.</p>
+        </div>
+        <div class="card-dado rvl-r d2">
+          <p class="rotulo">Prazo</p>
+          <p class="valor"><span class="conta" data-alvo="10">0</span>–<span class="conta" data-alvo="15">0</span> <small>dias corridos</small></p>
+          <p class="nota">Após aprovação de conteúdo e identidade visual. Inclui 1 rodada de ajustes finos.</p>
+        </div>
+        <div class="card-claro rvl-r d3">
+          <p class="rotulo">Add-ons opcionais</p>
+          <ul>
+            <li>Pixel e analytics para medir acessos e pedidos de show</li>
+            <li>Variações da landing para lançamentos de single ou álbum</li>
+            <li>Manutenção mensal para suporte técnico e small fixes</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    <p class="frase rvl">"Tudo o que um contratante precisa saber para dizer 'sim' ao show da Mart'nália em poucos cliques."<span>Para quem precisa de uma vitrine organizada, rápido</span></p>
+  </div>
+</section>
+
+<!-- ================= PROPOSTA 2 ================= -->
+<section class="secao proposta p-laranja" id="proposta-2">
+  <div class="wrap">
+    <div class="p-head">
+      <div class="rvl">
+        <p class="p-num"><i></i>Rota 02 · Ativo digital completo</p>
+        <h2>O Álbum Completo<span>O WebSite como obra plena — o ecossistema digital que sustenta toda a carreira.</span></h2>
+      </div>
+      <span class="badge rvl d2">Recomendado</span>
+    </div>
+    <div class="p-grid">
+      <div class="cartao rvl-l">
+        <h3>Entregáveis <span class="tag">Multi-página + CMS</span></h3>
+        <ul class="lista">
+          <li><span class="mk">A</span><div><strong>Arquitetura completa para três públicos</strong><p>Home, Sobre, Discografia, Mídia, Agenda detalhada, PressKit e Contato/Booking — pensados para contratantes, imprensa e fãs.</p></div></li>
+          <li><span class="mk">B</span><div><strong>PressKit Profissional</strong><p>Bio em versões curta, média e longa, fotos em alta, logos, ficha técnica e contatos de imprensa e booking.</p></div></li>
+          <li><span class="mk">C</span><div><strong>Painel de gestão amigável (CMS)</strong><p>Agenda, releases, fotos e notícias atualizados pela produção — zero código envolvido.</p></div></li>
+          <li><span class="mk">D</span><div><strong>SEO orientado por dados de streaming</strong><p>Conteúdo otimizado com base em métricas das plataformas de streaming, fortalecendo posicionamento e canais de aquisição em alcance nacional e internacional.</p></div></li>
+          <li><span class="mk">E</span><div><strong>Ecossistema digital integrado</strong><p>Conexão com plataformas de streaming e redes, transformando o site no centro de um ecossistema digital que direciona tráfego orgânico e orientado.</p></div></li>
+          <li><span class="mk">F</span><div><strong>Performance e responsividade</strong><p>Otimizado para receber tráfego de campanhas e assessoria sem perder velocidade.</p></div></li>
+        </ul>
+      </div>
+      <aside class="lado">
+        <div class="card-dado rvl-r d1">
+          <p class="rotulo">Investimento de referência</p>
+          <p class="valor">R$ <span class="conta" data-alvo="10">0</span> <small>a</small> <span class="conta" data-alvo="20">0</span> <small>mil</small></p>
+          <p class="nota">Conforme complexidade de design, animações, integrações e volume de conteúdo histórico. Pagamento em 50% de entrada e 50% na entrega da versão final concluída.</p>
+        </div>
+        <div class="card-dado rvl-r d2">
+          <p class="rotulo">Prazo</p>
+          <p class="valor"><span class="conta" data-alvo="30">0</span>–<span class="conta" data-alvo="45">0</span> <small>dias corridos</small></p>
+          <p class="nota">Após aprovação de estrutura e identidade visual. Inclui 2 rodadas de ajustes finos.</p>
+        </div>
+        <div class="card-claro rvl-r d3">
+          <p class="rotulo">Add-ons opcionais</p>
+          <ul>
+            <li>Pacote contínuo de otimização (SEO + CRO) alinhado a lançamentos e turnês</li>
+            <li>Landing pages para turnês, festivais e projetos especiais</li>
+            <li>Manutenção evolutiva de UX/UI e novas seções, com quem desenvolveu a solução</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    <p class="frase rvl">"Um WebSite que trabalha todos os dias para a Mart'nália — mesmo quando a equipe está na estrada."<span>Para elevar o patamar e alinhar reputação digital a esta notória trajetória e carreira</span></p>
+  </div>
+</section>
+
+<!-- ================= COMPARATIVO ================= -->
+<section class="secao comparativo" id="comparativo">
+  <div class="wrap">
+    <p class="eyebrow rvl">Lado a lado</p>
+    <h2 class="rvl d1" style="margin-top:22px">Duas rotas, uma decisão.</h2>
+    <p class="sub rvl d2">As duas soluções resolvem o mesmo problema em escalas diferentes. Compare por critério e escolha o ponto de partida — a Rota 01, inclusive, pode evoluir para a Rota 02 no futuro.</p>
+
+    <div class="vs-cab" aria-hidden="false">
+      <div class="c-az">O Single <small>· Landing Page · Rota 01</small></div>
+      <div class="c-la">O Álbum Completo <small>· WebSite · Rota 02 ★</small></div>
+    </div>
+
+    <div class="vs-linha">
+      <p class="vs-tema">Objetivo principal</p>
+      <div class="vs-par">
+        <div class="vs-cel az rvl-l">Centralizar agenda e contato em uma página enxuta, facilitando pedidos de show.</div>
+        <div class="vs-cel la rvl-r">Transformar o digital da Mart'nália em plataforma de <strong>vendas, reputação e relacionamento</strong> com o mercado.</div>
+      </div>
+
+      <p class="vs-tema">Escopo</p>
+      <div class="vs-par">
+        <div class="vs-cel az rvl-l">One-page: Hero + Agenda + Contatos.</div>
+        <div class="vs-cel la rvl-r">Múltiplas páginas: Home, Sobre, Discografia, Mídia, Agenda, PressKit e Contato.</div>
+      </div>
+
+      <p class="vs-tema">Perfil de uso</p>
+      <div class="vs-par">
+        <div class="vs-cel az rvl-l">Artista com demanda ativa que precisa de uma vitrine organizada rapidamente.</div>
+        <div class="vs-cel la rvl-r">Artista consolidada que quer profissionalizar a jornada digital de contratantes, imprensa e marcas.</div>
+      </div>
+
+      <p class="vs-tema">Autonomia da produção</p>
+      <div class="vs-par">
+        <div class="vs-cel az rvl-l">Atualiza <strong>agenda e contatos</strong> no painel, sem dev.</div>
+        <div class="vs-cel la rvl-r">Atualiza <strong>agenda, PressKit, notícias e destaques</strong> — fotos, releases e fichas — sem dev.</div>
+      </div>
+
+      <p class="vs-tema">Profundidade de posicionamento</p>
+      <div class="vs-par">
+        <div class="vs-cel az rvl-l">Básico: "sou profissional, aqui estão minhas datas e meus contatos".</div>
+        <div class="vs-cel la rvl-r">Avançado: trajetória, prêmios, projetos e discografia criando narrativa de valor para múltiplas oportunidades.</div>
+      </div>
+
+      <p class="vs-tema">Foco geográfico · GPS Streaming</p>
+      <div class="vs-par">
+        <div class="vs-cel az rvl-l">Sem leitura de dados de streaming — agenda publicada conforme informado pela produção.</div>
+        <div class="vs-cel la rvl-r">Leitura de performance nas plataformas de streaming orienta posicionamento, tráfego orgânico (SEO), tráfego pago e próximos movimentos estratégicos.</div>
+      </div>
+
+      <p class="vs-tema">Investimento e prazo</p>
+      <div class="vs-par">
+        <div class="vs-cel az rvl-l"><span class="big">R$ 4–8 mil</span>10 a 15 dias corridos · 1 rodada de ajustes</div>
+        <div class="vs-cel la rvl-r"><span class="big">R$ 10–20 mil</span>30 a 45 dias corridos · 2 rodadas de ajustes</div>
+      </div>
+
+      <p class="vs-tema">Indicado para</p>
+      <div class="vs-par">
+        <div class="vs-cel az rvl-l">Começar rápido com um endereço oficial forte e objetivo.</div>
+        <div class="vs-cel la rvl-r">Construir um <strong>ativo digital robusto</strong> que cresce com a carreira e ajuda a elevar o ticket médio.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OBJEÇÕES ================= -->
+<section class="secao objecoes">
+  <div class="wrap">
+    <p class="eyebrow rvl">Conversa franca</p>
+    <h2 class="rvl d1" style="margin-top:22px">As perguntas que merecem<br>resposta à altura.</h2>
+    <div class="obj-grid">
+      <article class="obj-card rvl-l d1">
+        <p class="perg">"Pra que investir num WebSite se já tenho shows sem ele?"</p>
+        <p>O WebSite não serve para criar uma carreira do zero — serve para <strong>organizar, amplificar e qualificar</strong> as oportunidades que já existem.</p>
+        <p>Muita decisão de contratação acontece a partir de pesquisa rápida: histórico, vídeos, estrutura de show, público, premiações. Sem um endereço oficial, essa visão fica fragmentada nas redes.</p>
+        <p>Um WebSite bem construído <strong>reduz fricção</strong>: o contratante encontra tudo em um só lugar, o que acelera a decisão e reduz ruído.</p>
+      </article>
+      <article class="obj-card rvl-r d2">
+        <p class="perg">"Pra que serve o WebSite, afinal?"</p>
+        <p>No nível de uma Mart'nália, o WebSite é <strong>ferramenta de vendas e reputação estratégica digital</strong> — não um cartão de visita.</p>
+        <p>Ele aumenta a percepção de valor (e, com o tempo, o ticket médio), facilita a vida da produção com um hub oficial para encaminhar qualquer interessado, e cria base sólida para o que vem depois: lançamentos, turnês temáticas, projetos com marcas, festivais internacionais.</p>
+      </article>
+    </div>
+    <div class="citacao rvl d2">
+      <p>"O WebSite é onde a Mart'nália conta a própria história com profundidade — e onde <span class="az">o mercado entende</span>, em segundos, <span class="la">por que vale a pena</span> tê-la no palco."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FECHAMENTO ================= -->
+<section class="fim">
+  <div class="wrap">
+    <p class="eyebrow rvl" style="justify-content:center;display:flex">Fechamento</p>
+    <h2 class="rvl d1">A produção no comando.<br><em>O site trabalhando em silêncio.</em></h2>
+    <p class="texto rvl d2">Toda a solução é pensada para que a produção da Mart'nália tenha <strong style="color:var(--grafite)">autonomia total</strong> para atualizar agenda, releases e PressKit, sem depender de programação. Evoluções de layout, UX ou funcionalidades ficam concentradas em um serviço à parte, feito por quem desenvolveu o projeto — garantindo continuidade, segurança e consistência visual. Assim, o time foca no que importa: negociar boas datas e construir oportunidades, enquanto o site trabalha a favor da reputação digital e do valor da Mart'nália no mercado.</p>
+    <div class="passos">
+      <div class="passo rvl d1"><p class="n">Passo 01</p><h4>Escolha da rota</h4><p>O Single ou O Álbum Completo — ou o caminho evolutivo entre as duas.</p></div>
+      <div class="passo rvl d2"><p class="n">Passo 02</p><h4>Detalhamento de escopo</h4><p>Alinhamento visual, integrações e conteúdo para fechar valor e cronograma.</p></div>
+      <div class="passo rvl d3"><p class="n">Passo 03</p><h4>Produção e entrega</h4><p>Rodadas de ajuste, publicação e treinamento da equipe no painel.</p></div>
+    </div>
+    <footer class="rodape">
+      <span>Proposta · Presença digital Mart'nália</span>
+      <span class="eq-mini" aria-hidden="true"><i style="height:60%"></i><i style="height:100%"></i><i style="height:40%"></i><i style="height:80%"></i><i style="height:55%"></i></span>
+      <span class="rodape-legal"><strong>© André Rangel</strong> — Estrategista Digital e Posicionamento de Marca. Todos os direitos reservados.<br>Documento confidencial · Proposta válida por 7 dias a partir do envio.</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+/* ===== equalizador do hero: barras com alturas e ritmos variados ===== */
+(function(){
+  var eq=document.querySelector('.hero-eq');
+  var n=window.innerWidth<640?46:88;
+  for(var i=0;i<n;i++){
+    var b=document.createElement('i');
+    var h=20+Math.random()*50;
+    b.style.height=h+'%';
+    b.style.animationDuration=(1.8+Math.random()*2.4)+'s';
+    b.style.animationDelay=(-Math.random()*2)+'s';
+    eq.appendChild(b);
+  }
+})();
+
+/* ===== marquee: duplica a faixa para loop contínuo ===== */
+(function(){
+  var f=document.getElementById('faixa');
+  f.innerHTML+=f.innerHTML;
+})();
+
+/* ===== barra de progresso ===== */
+(function(){
+  var barra=document.getElementById('barra');
+  function up(){
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+    barra.style.width=p+'%';
+  }
+  window.addEventListener('scroll',up,{passive:true});up();
+})();
+
+/* ===== reveals por IntersectionObserver ===== */
+(function(){
+  var els=document.querySelectorAll('.rvl,.rvl-l,.rvl-r');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}
+    })
+  },{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+
+/* ===== contadores de valores e prazos ===== */
+(function(){
+  var reduz=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var contas=document.querySelectorAll('.conta');
+  function anima(el){
+    var alvo=parseInt(el.dataset.alvo,10);
+    if(reduz){el.textContent=alvo;return}
+    var t0=null,dur=1100;
+    function passo(t){
+      if(!t0)t0=t;
+      var p=Math.min((t-t0)/dur,1);
+      var e=1-Math.pow(1-p,3); /* ease-out cúbico */
+      el.textContent=Math.round(alvo*e);
+      if(p<1)requestAnimationFrame(passo);
+    }
+    requestAnimationFrame(passo);
+  }
+  if(!('IntersectionObserver' in window)){contas.forEach(function(c){c.textContent=c.dataset.alvo});return}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){anima(en.target);io.unobserve(en.target)}
+    })
+  },{threshold:.6});
+  contas.forEach(function(c){io.observe(c)});
+})();
+</script>
+</body>
+</html>
