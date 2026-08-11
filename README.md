@@ -42,7 +42,7 @@ O projeto foi concebido e implementado com foco na construção da interface, na
 - Estrutura orientada à organização da informação, legibilidade e consistência de navegação
 - Arquitetura preparada para evolução funcional e adaptação a novas propostas
 - Publicação em ambiente web para utilização e apresentação em contexto real
-- Deploy realizado em ambiente online para entrega final da proposta
+- Deploy realizado na Vercel para entrega final da proposta em ambiente real
 
 ## Valor do Projeto
 Este projeto demonstra a capacidade de transformar uma proposta comercial em uma experiência web mais clara, estruturada e funcional. O seu valor está menos em “ser um site” e mais em organizar a apresentação da solução de forma digital, com melhor progressão de leitura, maior entendimento da proposta e mais percepção de valor na entrega comercial.
